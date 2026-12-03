@@ -1,6 +1,9 @@
 package se.lexicon;
 
 import se.lexicon.model.Event;
+import se.lexicon.model.Individual;
+import se.lexicon.model.Participant;
+
 import java.time.LocalDateTime;
 
 public class Main {
@@ -12,6 +15,10 @@ public class Main {
         catch (IllegalArgumentException e){
             IO.println("Could not create the event: " + e.getMessage());
         }
+
+        Individual someone = new Individual("", "astute@example.com");
+        IO.println(someone.describe());
         IO.println("The program is still running");
+
     }
 }
