@@ -1,6 +1,6 @@
 package se.lexicon.model;
 
-import  java.time.LocalDateTime;
+import java.time.LocalDateTime;
 
 public class Event {
 
@@ -18,11 +18,10 @@ public class Event {
 
     //--- constructor ---
 
-    public Event(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String location, int capacity){
+    public Event(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String location, int capacity) {
         setTitle(title);
         setDescription(description);
-        this.startTime = startTime;
-        this.endTime = endTime;
+        setTimes(startTime, endTime);
         setLocation(location);
         setCapacity(capacity);
     }
@@ -46,7 +45,7 @@ public class Event {
         return startTime;
     }
 
-    public  LocalDateTime getEndTime() {
+    public LocalDateTime getEndTime() {
         return endTime;
     }
 
@@ -61,6 +60,9 @@ public class Event {
     //--- setters ---
 
     public void setTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title can not be blank");
+        }
         this.title = title;
     }
 
@@ -73,12 +75,24 @@ public class Event {
     }
 
     public void setCapacity(int capacity) {
+        if (capacity < 1) {
+            throw new IllegalArgumentException("Event needs at least 1 space");
+        }
         this.capacity = capacity;
     }
 
+    public void setTimes(LocalDateTime startTime, LocalDateTime endTime) {
+        if (endTime.isEqual(startTime)) {
+            throw new IllegalArgumentException("Start and End time cannot be the same");
+        } else if (endTime.isBefore(startTime)) {
+            throw new IllegalArgumentException("End time cannot be before start time");
+        }
+        this.startTime = startTime;
+        this.endTime = endTime;
+    }
     //--- methods ---
 
-    public String describe(){
+    public String describe() {
         return title + " at " + location + ", " + startTime + " to " + endTime + " (" + capacity + " places)";
     }
 }
