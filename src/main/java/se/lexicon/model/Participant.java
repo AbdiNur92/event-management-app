@@ -34,6 +34,11 @@ public abstract class Participant {
 
     //--- setters ---
 
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public void setName(String name) {
         if(name == null || name.isBlank()){
             throw new IllegalArgumentException("Name cannot be blank");

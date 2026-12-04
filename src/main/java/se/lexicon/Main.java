@@ -1,5 +1,6 @@
 package se.lexicon;
 
+import se.lexicon.dao.ParticipantDao;
 import se.lexicon.db.DatabaseConnection;
 import se.lexicon.model.*;
 
@@ -24,6 +25,17 @@ public class Main {
         participants.add(new Representative("Ms. Hathaway", "hathaway@brightbakery.se", "Bright Bakery"));
         for(Participant participant : participants){
             IO.println(participant.describe());
+        }
+
+        ParticipantDao participantDao = new ParticipantDao();
+        try{
+            for (Participant participant : participants) {
+                participantDao.save(participant);
+                IO.println("saved " + participant.getName() + " with id " + participant.getId());
+            }
+        }
+        catch (SQLException e) {
+            IO.println("Could not save: " + e.getMessage());
         }
 
         try {
