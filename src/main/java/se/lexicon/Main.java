@@ -1,13 +1,23 @@
 package se.lexicon;
 
+import se.lexicon.db.DatabaseConnection;
 import se.lexicon.model.*;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
     static void main() {
+
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            IO.println("Connected to " + connection.getCatalog());
+        }
+        catch (SQLException e) {
+            IO.println("Could not connect: " + e.getMessage());
+        }
 
         List<Participant> participants = new ArrayList<>();
         participants.add(new Individual("Astute", "astute@example.com"));
