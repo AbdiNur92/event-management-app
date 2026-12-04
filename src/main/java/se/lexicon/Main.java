@@ -28,14 +28,15 @@ public class Main {
         }
 
         ParticipantDao participantDao = new ParticipantDao();
-        try{
-            for (Participant participant : participants) {
+        for (Participant participant : participants) {
+            try {
                 participantDao.save(participant);
-                IO.println("saved " + participant.getName() + " with id " + participant.getId());
+                IO.println("saved " + participant.getName()
+                        + " with id " + participant.getId());
             }
-        }
-        catch (SQLException e) {
-            IO.println("Could not save: " + e.getMessage());
+            catch (SQLException e) {
+                IO.println("Could not save: " + e.getMessage());
+            }
         }
 
         try {
