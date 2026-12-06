@@ -59,6 +59,19 @@ public class EventDao {
         return events;
     }
 
+    // Deletes an event. MySQL deletes its invitations too, because
+    // of ON DELETE CASCADE in schema.sql.
+    public void delete(Event event) throws SQLException {
+        String sql = "DELETE FROM events WHERE id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, event.getId());
+            statement.executeUpdate();
+        }
+    }
+
     // Turns the current row into an Event.
     // Not private, because InvitationDao uses it too.
     static Event toEvent(ResultSet row) throws SQLException {
