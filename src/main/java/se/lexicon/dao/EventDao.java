@@ -4,6 +4,9 @@ import se.lexicon.db.DatabaseConnection;
 import se.lexicon.model.Event;
 
 import java.sql.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 // Moves events between Java and the events table.
 public class EventDao {
@@ -36,5 +39,37 @@ public class EventDao {
                 }
             }
         }
+    }
+
+    // Loads every event from the table.
+    public List<Event> findAll() throws SQLException {
+        String sql = "SELECT id, title, description, start_time,"
+                + " end_time, location, capacity"
+                + " FROM events ORDER BY id";
+        List<Event> events = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sql);
+        ResultSet rows = statement.executeQuery()) {
+
+            while (rows.next()) {
+                events.add(toEvent(rows));
+            }
+        }
+        return events;
+    }
+
+    // Turns the current row into an Event.
+    // Not private, because InvitationDao uses it too.
+    static Event toEvent(ResultSet row) throws SQLException {
+        Event event = new Event(
+                row.getString("title"),
+                row.getString("description"),
+                row.getObject("start_time", LocalDateTime.class),
+                row.getObject("end_time", LocalDateTime.class),
+                row.getString("location"),
+                row.getInt("capacity"));
+        event.setId(row.getInt("id"));
+        return event;
     }
 }

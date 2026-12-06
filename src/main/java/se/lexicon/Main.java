@@ -69,7 +69,13 @@ public class Main {
             IO.println("Could not save the event: " + e.getMessage());
         }
 
-
+        try {
+            for (Event event : eventDao.findAll()) {
+                IO.println(event.getId() + ". " + event.describe());
+            }
+        } catch (SQLException e) {
+             IO.println("Could not load events: " + e.getMessage());
+        }
 
         IO.println("The program is still running");
 

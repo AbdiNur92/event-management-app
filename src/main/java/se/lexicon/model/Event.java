@@ -1,9 +1,15 @@
 package se.lexicon.model;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Event {
 
+    //--- constants ---
+
+    // How the app shows and reads dates, e.g. 2026-12-10 18:00.
+    public static final DateTimeFormatter DATE_TIME_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     //--- fields ---
 
@@ -18,7 +24,8 @@ public class Event {
 
     //--- constructor ---
 
-    public Event(String title, String description, LocalDateTime startTime, LocalDateTime endTime, String location, int capacity) {
+    public Event(String title, String description, LocalDateTime startTime,
+                 LocalDateTime endTime, String location, int capacity) {
         setTitle(title);
         setDescription(description);
         setTimes(startTime, endTime);
@@ -98,6 +105,7 @@ public class Event {
     //--- methods ---
 
     public String describe() {
-        return title + " at " + location + ", " + startTime + " to " + endTime + " (" + capacity + " places)";
+        return title + " at " + location + ", " + startTime.format(DATE_TIME_FORMAT) + " to " + endTime.format(DATE_TIME_FORMAT) + " ("
+                + capacity + " places)";
     }
 }
