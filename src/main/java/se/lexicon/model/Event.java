@@ -59,6 +59,11 @@ public class Event {
 
     //--- setters ---
 
+    // The id comes from MySQL, so EventDao sets it.
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public void setTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Title can not be blank");

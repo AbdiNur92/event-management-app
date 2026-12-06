@@ -1,6 +1,7 @@
 package se.lexicon;
-
+import se.lexicon.dao.EventDao;
 import se.lexicon.dao.ParticipantDao;
+
 import se.lexicon.db.DatabaseConnection;
 import se.lexicon.model.*;
 
@@ -48,9 +49,13 @@ public class Main {
             IO.println("Could not load: " + e.getMessage());
         }
 
+
+        EventDao eventDao = new EventDao();
         try {
             Event meetup = new Event("Any Event", "pizza and short talks", LocalDateTime.of(2026, 12, 10, 18, 0), LocalDateTime.of(2026, 12, 10, 20, 0), "Room 4", 5);
             IO.println(meetup.describe());
+            eventDao.save(meetup);
+            IO.println("saved " + meetup.getTitle() + " with id " + meetup.getId());
             Invitation invitation = new Invitation(meetup, participants.get(0));
             IO.println(invitation.describe());
             invitation.setStatus(InvitationStatus.ACCEPTED);
@@ -59,6 +64,9 @@ public class Main {
         }
         catch (IllegalArgumentException e){
             IO.println("Could not create the event: " + e.getMessage());
+        }
+        catch (SQLException e) {
+            IO.println("Could not save the event: " + e.getMessage());
         }
 
 
