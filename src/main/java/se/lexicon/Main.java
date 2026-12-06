@@ -69,6 +69,11 @@ public class Main {
             invitation.setStatus(InvitationStatus.ACCEPTED);
             invitationDao.updateStatus(invitation);
             IO.println(invitation.describe() + ", updated");
+
+            // Read them back from MySQL to see what was saved.
+            for (Invitation loaded : invitationDao.findByEvent(meetup)) {
+                IO.println("from MySQL: " + loaded.describe());
+            }
         }
         catch (IllegalArgumentException e){
             IO.println("Could not create the event: " + e.getMessage());
