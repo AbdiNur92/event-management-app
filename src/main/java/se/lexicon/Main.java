@@ -74,6 +74,11 @@ public class Main {
             for (Invitation loaded : invitationDao.findByEvent(meetup)) {
                 IO.println("from MySQL: " + loaded.describe());
             }
+            // Every event Astute is invited to, with the event's id.
+            for (Invitation loaded : invitationDao.findByParticipant(astute)) {
+                IO.println("event " + loaded.getEvent().getId() + ": "
+                        + loaded.describe());
+            }
         }
         catch (IllegalArgumentException e){
             IO.println("Could not create the event: " + e.getMessage());

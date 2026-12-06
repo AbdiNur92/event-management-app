@@ -82,6 +82,33 @@ public class InvitationDao {
         return invitations;
     }
 
+    // Loads the invitations one participant has, each with its event.
+    public List<Invitation> findByParticipant(Participant participant)
+            throws SQLException {
+        String sql = "SELECT i.id AS invitation_id, i.status,"
+                + " e.id, e.title, e.description, e.start_time,"
+                + " e.end_time, e.location, e.capacity"
+                + " FROM invitations i"
+                + " JOIN events e ON e.id = i.event_id"
+                + " WHERE i.participant_id = ?";
+        List<Invitation> invitations = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, participant.getId());
+
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    Event event = EventDao.toEvent(rows);
+                    invitations.add(
+                            toInvitation(rows, event, participant));
+                }
+            }
+        }
+        return invitations;
+    }
+
     // Builds an Invitation from the current row's id and status.
     private Invitation toInvitation(ResultSet row, Event event,
                                     Participant participant) throws SQLException {
