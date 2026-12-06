@@ -6,13 +6,11 @@ import java.time.format.DateTimeFormatter;
 public class Event {
 
     //--- constants ---
-
     // How the app shows and reads dates, e.g. 2026-12-10 18:00.
     public static final DateTimeFormatter DATE_TIME_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     //--- fields ---
-
     private int id;
     private String title;
     private String description;
@@ -23,7 +21,6 @@ public class Event {
 
 
     //--- constructor ---
-
     public Event(String title, String description, LocalDateTime startTime,
                  LocalDateTime endTime, String location, int capacity) {
         setTitle(title);
@@ -33,9 +30,7 @@ public class Event {
         setCapacity(capacity);
     }
 
-
     //--- getters ---
-
     public int getId() {
         return id;
     }
@@ -65,7 +60,6 @@ public class Event {
     }
 
     //--- setters ---
-
     // The id comes from MySQL, so EventDao sets it.
     public void setId(int id) {
         this.id = id;
@@ -102,8 +96,8 @@ public class Event {
         this.startTime = startTime;
         this.endTime = endTime;
     }
-    //--- methods ---
 
+    //--- methods ---
     public String describe() {
         return title + " at " + location + ", " + startTime.format(DATE_TIME_FORMAT) + " to " + endTime.format(DATE_TIME_FORMAT) + " ("
                 + capacity + " places)";

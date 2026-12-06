@@ -15,14 +15,12 @@ public class Representative extends Participant {
 
 
     //--- getters ---
-
     public String getOrganization() {
         return organization;
     }
 
 
     //--- setters ---
-
     public void setOrganization(String organization) {
         if(organization == null || organization.isBlank()){
             throw new IllegalArgumentException("organization can not be blank");

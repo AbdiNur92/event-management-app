@@ -4,22 +4,18 @@ public abstract class Participant {
 
 
     //--- fields ---
-
     private int id;
     private String name;
     private String email;
 
 
     //--- constructor ---
-
     public Participant(String name, String email){
         setName(name);
         setEmail(email);
     }
 
-
     //--- getters ---
-
     public int getId() {
         return id;
     }
@@ -33,8 +29,6 @@ public abstract class Participant {
     }
 
     //--- setters ---
-
-
     public void setId(int id) {
         this.id = id;
     }
@@ -54,7 +48,6 @@ public abstract class Participant {
     }
 
     //--- methods ---
-
     public abstract String describe();
 
 }
