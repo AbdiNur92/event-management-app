@@ -1,16 +1,18 @@
 package se.lexicon.dao;
 
 import se.lexicon.db.DatabaseConnection;
+import se.lexicon.model.Individual;
 import se.lexicon.model.Participant;
 import se.lexicon.model.Representative;
-
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 // saves participants in the participants table
 public class ParticipantDao {
-
     public void save(Participant participant) throws SQLException {
         String sql = "INSERT INTO participants (name, email, organization) VALUES (?, ?, ?)";
+
 
         try (Connection connection = DatabaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
@@ -28,7 +30,7 @@ public class ParticipantDao {
 
             statement.executeUpdate();
 
-            // Ask MYSQL which di it gave the new row, and store it in the object.
+            // Ask MYSQL which id it gave the new row, and store it in the object.
 
             try (ResultSet keys = statement.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -37,5 +39,40 @@ public class ParticipantDao {
             }
         }
     }
+
+    // Loads every participant from the table.
+    public List<Participant> findAll() throws SQLException {
+        String sql = "SELECT id, name, email, organization " + "FROM participants ORDER BY id";
+        List<Participant> participants = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rows = statement.executeQuery()) {
+            while (rows.next()) {
+                participants.add(toParticipant(rows));
+            }
+        }
+        return participants;
+    }
+
+    // Turns the current row into an object: no organization (NULL)
+    // means an Individual, otherwise a Representative.
+    // not private: InvitationDao will use it too.
+    static  Participant toParticipant (ResultSet row) throws SQLException {
+        String name = row.getString("name");
+        String email = row.getString("email");
+        String organization = row.getString("organization");
+
+        Participant participant;
+        if (organization == null) {
+            participant = new Individual(name, email);
+        } else {
+            participant = new Representative(name, email, organization);
+        }
+        participant.setId(row.getInt("id"));
+        return participant;
+    }
+
+
 
 }

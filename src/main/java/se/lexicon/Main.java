@@ -40,6 +40,15 @@ public class Main {
         }
 
         try {
+            for (Participant participant : participantDao.findAll()) {
+                IO.println(participant.getId() + ". " + participant.describe());
+            }
+        }
+        catch (SQLException e) {
+            IO.println("Could not load: " + e.getMessage());
+        }
+
+        try {
             Event meetup = new Event("Any Event", "pizza and short talks", LocalDateTime.of(2026, 12, 10, 18, 0), LocalDateTime.of(2026, 12, 10, 20, 0), "Room 4", 5);
             IO.println(meetup.describe());
             Invitation invitation = new Invitation(meetup, participants.get(0));
