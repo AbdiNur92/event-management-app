@@ -8,8 +8,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// saves participants in the participants table
+// Moves participants between Java and the participants table.
 public class ParticipantDao {
+
+    // Saves a participant as a new row and gives it the id MySQL made.
     public void save(Participant participant) throws SQLException {
         String sql = "INSERT INTO participants (name, email, organization) VALUES (?, ?, ?)";
 
@@ -20,7 +22,7 @@ public class ParticipantDao {
             statement.setString(1, participant.getName());
             statement.setString(2, participant.getEmail());
 
-            // Only a representative has an organization; an individual get NULL.
+            // Only a representative has an organization; an individual gets NULL.
 
             if (participant instanceof Representative representative) {
                 statement.setString(3, representative.getOrganization());
@@ -30,7 +32,7 @@ public class ParticipantDao {
 
             statement.executeUpdate();
 
-            // Ask MYSQL which id it gave the new row, and store it in the object.
+            // Ask MySQL which id it gave the new row, and store it in the object.
 
             try (ResultSet keys = statement.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -57,7 +59,7 @@ public class ParticipantDao {
 
     // Turns the current row into an object: no organization (NULL)
     // means an Individual, otherwise a Representative.
-    // not private: InvitationDao will use it too.
+    // Not private, because InvitationDao uses it too.
     static  Participant toParticipant (ResultSet row) throws SQLException {
         String name = row.getString("name");
         String email = row.getString("email");

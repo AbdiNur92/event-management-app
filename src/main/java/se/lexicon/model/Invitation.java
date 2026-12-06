@@ -11,6 +11,7 @@ public class Invitation {
 
 
     //--- constructor ---
+    // A new invitation starts as PENDING, until the participant answers.
     public Invitation(Event event, Participant participant){
         this.event = event;
         this.participant = participant;
@@ -45,7 +46,7 @@ public class Invitation {
     }
 
     //--- methods ---
-
+    // A one-line summary, e.g. Astute is invited to Any Event (PENDING).
     public String describe() {
         return participant.getName() + " is invited to " + event.getTitle() + " (" + status + ")";
     }
