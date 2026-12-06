@@ -1,5 +1,6 @@
 package se.lexicon;
 import se.lexicon.dao.EventDao;
+import se.lexicon.dao.InvitationDao;
 import se.lexicon.dao.ParticipantDao;
 
 import se.lexicon.db.DatabaseConnection;
@@ -51,16 +52,23 @@ public class Main {
 
 
         EventDao eventDao = new EventDao();
+        InvitationDao invitationDao = new InvitationDao();
         try {
             Event meetup = new Event("Any Event", "pizza and short talks", LocalDateTime.of(2026, 12, 10, 18, 0), LocalDateTime.of(2026, 12, 10, 20, 0), "Room 4", 5);
             IO.println(meetup.describe());
             eventDao.save(meetup);
             IO.println("saved " + meetup.getTitle() + " with id " + meetup.getId());
-            Invitation invitation = new Invitation(meetup, participants.get(0));
-            IO.println(invitation.describe());
-            invitation.setStatus(InvitationStatus.ACCEPTED);
-            IO.println(invitation.describe());
 
+            // Astute as saved in MySQL, so it has its real id.
+            Participant astute = participantDao.findAll().get(0);
+            Invitation invitation = new Invitation(meetup, astute);
+            invitationDao.save(invitation);
+            IO.println(invitation.describe()
+                + ", saved with id " + invitation.getId());
+
+            invitation.setStatus(InvitationStatus.ACCEPTED);
+            invitationDao.updateStatus(invitation);
+            IO.println(invitation.describe() + ", updated");
         }
         catch (IllegalArgumentException e){
             IO.println("Could not create the event: " + e.getMessage());
@@ -68,6 +76,8 @@ public class Main {
         catch (SQLException e) {
             IO.println("Could not save the event: " + e.getMessage());
         }
+
+
 
         try {
             for (Event event : eventDao.findAll()) {
